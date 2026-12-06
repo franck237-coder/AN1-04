@@ -1,0 +1,29 @@
+from Jenga import *
+
+with workspace("DuelArtillerie"):
+    configurations(["Debug", "Release"])
+    targetoses([TargetOS.WINDOWS, TargetOS.LINUX, TargetOS.MACOS])
+    targetarchs([TargetArch.X86_64])
+    startproject("Tests")
+
+    # La logique : une bibliothèque statique, sans fenêtre ni rien du kit.
+    with project("Regles"):
+        staticlib()
+        language("C++")
+        cppdialect("C++17")
+        location("regles")
+        files(["**.cpp"])
+        includedirs(["."])
+
+    # Le test : un programme console, lié à la logique.
+    with project("Tests"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location("tests")
+        files(["**.cpp"])
+        includedirs(["../regles"])
+        links(["Regles"])
+        dependson(["Regles"])
+
+    # L'écran (dossier ecran/) sera ajouté ici en semaine 2.
