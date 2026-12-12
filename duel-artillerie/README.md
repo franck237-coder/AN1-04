@@ -21,7 +21,7 @@ L'écran (la fenêtre du jeu) arrive en semaine 2 dans `ecran/`.
 ## Où est quoi
 
 - `regles/` : la logique du jeu, sans fenêtre
-- `tests/` : le programme console qui vérifie la logique
+- `test/` : le programme console qui vérifie la logique
 - `ecran/` : la fenêtre (semaine 2)
 - `docs/FICHE.md` : le projet en une page
 - `EQUIPE.md` : qui s'occupe de quoi

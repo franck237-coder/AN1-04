@@ -1,29 +1,36 @@
-# Duel d'artillerie
+# Duel d'artillerie sur terrain creusable
 
 ## Le but
 
-Faire perdre ses trois points de vie au canon de l'adversaire avant qu'il ne me fasse perdre les miens. On tire chacun son tour, en réglant l'angle, la puissance et le type d'obus.
+Deux amis, assis devant le même ordinateur, dirigent chacun un canon posé sur un relief de terre. À tour de rôle, chacun règle l'angle et la puissance de son tir, puis envoie un obus sur le canon de l'autre. Chaque obus creuse le terrain là où il tombe. Le but : toucher l'adversaire avant qu'il ne nous touche.
 
 ## Les règles
 
-- Deux canons se font face : celui du joueur 1 à gauche, celui du joueur 2 à droite, sur un relief fait de colonnes de terre.
-- À son tour, le joueur règle l'angle (de 0 à 180 degrés), la puissance (de 5 à 100) et l'obus, puis il tire.
-- Le vent change à chaque tour et pousse les obus de côté.
-- Il y a trois obus : le simple (un cratère moyen), celui à fragments (il libère sept éclats qui retombent) et le foreur (il traverse la terre avant d'exploser).
-- Chaque explosion creuse un cratère dans le terrain.
-- Si le sol disparaît sous un canon, il tombe ; sur une pente trop raide, il glisse.
-- Un canon touché perd une vie, et pas plus d'une vie par tir.
-- Le joueur 2 peut être tenu par l'ordinateur : il corrige son tir d'après le précédent.
+- Chaque canon a **3 points de vie**.
+- On joue **chacun son tour**. À chaque tour, on choisit un obus (simple, à fragments ou foreur), un angle et une puissance.
+- L'obus vole en suivant la **pesanteur** et un **vent qui change à chaque tour** : il faut viser en en tenant compte.
+- Le terrain est fait de colonnes de terre. Là où l'obus explose, il creuse un **cratère** et rejette de la terre sur les bords.
+- Un canon touché par une explosion perd **1 point de vie** (même si c'est son propre tir qui l'a touché).
+- Si le sol s'effondre sous un canon, il **glisse** jusqu'à une place stable.
+- Un obus qui sort du terrain est perdu : il ne creuse rien.
+- Les trois obus : le **simple** fait un cratère ; celui **à fragments** fait un cratère et quatre petits éclats autour ; le **foreur** traverse le sol et éclate sous la surface.
+- La partie est **toujours rejouable à l'identique** : avec la même graine et les mêmes tirs, on obtient exactement la même partie.
 
 ## La victoire
 
-Je gagne quand le canon de l'adversaire n'a plus aucun point de vie.
+On gagne quand l'autre canon n'a plus de points de vie.
 
 ## La défaite
 
-Je perds quand mon canon n'a plus aucun point de vie. Si les deux canons arrivent à zéro dans le même tir, c'est une égalité : personne ne gagne et personne ne perd.
+On perd quand nos 3 points de vie sont partis. Si un tir fait tomber les deux canons à zéro en même temps, c'est le joueur qui a tiré qui perd.
 
 ## La contrainte : « les obstacles sont posés par le joueur précédent »
+
 Comment mon jeu la respecte :
 
-Dans mon jeu, l'obstacle que je trouve devant moi, c'est le relief tel que le joueur précédent l'a laissé. Chacun de ses tirs creuse des cratères, change la hauteur des collines entre les deux canons, et peut même faire tomber ou glisser un canon. Le jeu ne remet jamais le terrain à zéro entre deux tours : à mon tour, je dois tirer par-dessus ce que l'autre a transformé. Le seul moment où le terrain n'est pas l'œuvre d'un joueur, c'est au départ, quand il est tiré à partir de la graine de la partie.
+Dans mon jeu, les obstacles sont les **reliefs** : les cratères et les petits tas de terre (les bourrelets) qui entourent chaque cratère. La seule façon de modifier le relief est de **tirer**. Donc, quand c'est mon tour, le terrain que je dois traverser avec mon obus est celui que l'adversaire m'a laissé avec son dernier tir. Et ce que je creuse et empile avec mon tir devient l'obstacle de mon adversaire.
+
+Concrètement, dans le code :
+- après chaque tir, la partie retient qui vient de tirer (`joueurQuiAPoseLesObstacles()`) ;
+- rien d'autre ne change le relief : voir l'aperçu de la trajectoire ne le modifie pas, et le glissement d'un canon non plus ;
+- le test vérifie ces trois points à chacune des dix étapes (seul exception : au tout premier tour, le relief de départ vient de la graine, donc personne ne l'a posé).
