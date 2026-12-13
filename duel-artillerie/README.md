@@ -12,7 +12,7 @@ Il faut Jenga et un compilateur C++ (g++, clang ou Visual Studio). À la racine 
 
 ## Lancer
 
-    jenga run Tests
+    jenga run Tests & jenga run
 
 Cela lance le programme console qui vérifie la logique (terrain, tirs, ordinateur) et affiche `TOUT PASSE`.
 
@@ -22,7 +22,7 @@ L'écran (la fenêtre du jeu) arrive en semaine 2 dans `ecran/`.
 
 - `regles/` : la logique du jeu, sans fenêtre
 - `test/` : le programme console qui vérifie la logique
-- `ecran/` : la fenêtre (semaine 2)
+- `ecran/` : la fenêtre (semaine 3)
 - `docs/FICHE.md` : le projet en une page
 - `EQUIPE.md` : qui s'occupe de quoi
 - `journal/` : le journal de bord
