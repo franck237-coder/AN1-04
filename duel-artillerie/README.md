@@ -16,7 +16,7 @@ Il faut Jenga et un compilateur C++ (g++, clang ou Visual Studio). À la racine 
 
 Cela lance le programme console qui vérifie la logique (terrain, tirs, ordinateur) et affiche `TOUT PASSE`.
 
-L'écran (la fenêtre du jeu) arrive en semaine 2 dans `ecran/`.
+L'écran (la fenêtre du jeu) arrive tres bientot dans `ecran/`.
 
 ## Où est quoi
 
