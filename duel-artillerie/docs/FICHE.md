@@ -18,11 +18,23 @@ Deux amis, assis devant le même ordinateur, dirigent chacun un canon posé sur 
 
 ## La victoire
 
-On gagne quand l'autre canon n'a plus de points de vie.
+On gagne quand l'autre canon n'a plus de points de vie. Dès que la partie est finie, les tirs suivants sont ignorés : rien ne change.
 
 ## La défaite
 
 On perd quand nos 3 points de vie sont partis. Si un tir fait tomber les deux canons à zéro en même temps, c'est le joueur qui a tiré qui perd.
+
+## Le score
+
+Chaque joueur a un score, qui part de 0. Il ne descend jamais sous 0. Il augmente et diminue ainsi :
+
+- **Toucher le canon adverse : +10 points** (à chaque tir qui touche).
+- **Se toucher soi-même : -5 points** (un tir trop court qui retombe sur son propre canon).
+- **Gagner la partie : +20 points** de bonus pour le gagnant. Le perdant n'a pas de bonus, même s'il a le meilleur score.
+
+Dans un même tir, on compte d'abord les gains, ensuite les pénalités, puis le bonus de victoire. Un tir qui touche les deux canons rapporte donc +10 puis -5, soit +5 au tireur.
+
+Exemple : un joueur qui touche trois fois son adversaire et gagne la partie finit avec 3 × 10 + 20 = 50 points.
 
 ## La contrainte : « les obstacles sont posés par le joueur précédent »
 
