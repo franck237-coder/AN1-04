@@ -30,3 +30,12 @@ const int    NOMBRE_POINTS_APERCU  = 12;    // longueur du "début de trajectoir
 const int OBUS_SIMPLE       = 0;
 const int OBUS_A_FRAGMENTS  = 1;
 const int OBUS_FOREUR       = 2;
+
+// --- Le score (voir docs/FICHE.md, section « Le score ») ---
+//   toucher le canon adverse : +POINTS_PAR_TOUCHE par point de vie retiré à l'adversaire
+//   se toucher soi-même      : -MALUS_AUTO_TOUCHE par touche (le score ne descend jamais sous 0)
+//   gagner la partie         : +BONUS_DE_VICTOIRE pour le gagnant
+//   ordre de calcul d'un tir : d'abord les gains, ensuite les pénalités, enfin le bonus de victoire
+const int POINTS_PAR_TOUCHE = 10;
+const int MALUS_AUTO_TOUCHE = 5;
+const int BONUS_DE_VICTOIRE = 20;
