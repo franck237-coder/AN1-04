@@ -35,6 +35,7 @@ public:
     int    gagnant() const;                  // -1 tant que personne n'a gagné
     int    joueurQuiAPoseLesObstacles() const; // -1 au 1er tour (relief de départ, tiré de la graine)
     int    numeroDuTour() const;
+    int    scoreDuJoueur(int joueur) const;   // points gagnés (jamais négatif)
 
     const Terrain& terrain() const;
     const Canon&   canon(int joueur) const;
@@ -44,7 +45,7 @@ public:
                                double pointsX[], double pointsY[]) const;
 
     ResultatDuTir tirer(int typeDObus, double angle, double puissance);
-
+    void reglerLesColonnesDesCanons(int colonneGauche, int colonneDroite);
     unsigned int empreinteDeLaPartie() const;
 
 private:
@@ -53,6 +54,7 @@ private:
     Canon   canons[2];
     int     joueurActif;
     int     poseurDesObstacles;
+    int     scores[2];
     int     tour;
     double  vent;
 };

@@ -23,11 +23,21 @@ Partie::Partie(unsigned int graine)
     canons[0] = Canon(0, colonneDeDepart(hasard, 0));
     canons[1] = Canon(1, colonneDeDepart(hasard, 1));
     vent = hasard.reelEntre(-VENT_MAXI, VENT_MAXI);
+    scores[0] = 0;
+    scores[1] = 0;
 }
 
 int    Partie::joueurCourant() const { return joueurActif; }
 double Partie::ventActuel() const    { return vent; }
 int    Partie::numeroDuTour() const  { return tour; }
+
+int    Partie::scoreDuJoueur(int joueur) const { return scores[joueur]; }
+void Partie::reglerLesColonnesDesCanons(int colonneGauche, int colonneDroite) {
+    canons[0] = Canon(0, colonneGauche);
+    canons[1] = Canon(1, colonneDroite);
+    for (int j = 0; j < 2; j++) canons[j].glisserSiPasPorte(relief);
+}
+
 int    Partie::joueurQuiAPoseLesObstacles() const { return poseurDesObstacles; }
 const Terrain& Partie::terrain() const { return relief; }
 const Canon&   Partie::canon(int joueur) const { return canons[joueur]; }
@@ -122,6 +132,16 @@ ResultatDuTir Partie::tirer(int typeDObus, double angle, double puissance) {
                 resultat.pointsDeVieRetires++;
             }
         }
+
+        //Le score : d'abord les gains, ensuite les pénalités
+        //   score_tireur = score_tireur + 10 * (touches sur l'adversaire)
+        //   score_tireur = max(0, score_tireur - 5 * (touches sur soi-même))
+        int adversaire = 1 - joueurActif;
+        if (touche[adversaire]) scores[joueurActif] += POINTS_PAR_TOUCHE;
+        if (touche[joueurActif]) {
+            scores[joueurActif] -= MALUS_AUTO_TOUCHE;
+            if (scores[joueurActif] < 0) scores[joueurActif] = 0;
+        }
         for (int j = 0; j < 2; j++) canons[j].glisserSiPasPorte(relief);
     }
 
@@ -130,17 +150,22 @@ ResultatDuTir Partie::tirer(int typeDObus, double angle, double puissance) {
     joueurActif = 1 - joueurActif;
     tour++;
     vent = hasard.reelEntre(-VENT_MAXI, VENT_MAXI);
+
+    // ----- Le bonus de victoire, une seule fois : au tir qui termine la partie -----
+    if (estTerminee()) scores[gagnant()] += BONUS_DE_VICTOIRE;
     return resultat;
 }
 
 unsigned int Partie::empreinteDeLaPartie() const {
-    // mélange : terrain, positions, vies, joueur courant
+   // mélange : terrain, positions, vies, joueur courant
     unsigned int resultat = relief.empreinte();
     for (int j = 0; j < 2; j++) {
         resultat = resultat * 31u + (unsigned int)canons[j].colonneActuelle();
         resultat = resultat * 31u + (unsigned int)canons[j].pointsDeVie();
     }
     resultat = resultat * 31u + (unsigned int)joueurActif;
+    resultat = resultat * 31u + (unsigned int)scores[0];
+    resultat = resultat * 31u + (unsigned int)scores[1];
     resultat = resultat * 31u + (unsigned int)(int)std::floor(vent * 1000.0);
     return resultat;
 }
