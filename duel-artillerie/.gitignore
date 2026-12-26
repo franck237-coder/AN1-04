@@ -1,3 +1,6 @@
 Build/
 .jenga/
 pyrightconfig.json
+
+sauvegarde.txt
+sauvegarde_test.txt
